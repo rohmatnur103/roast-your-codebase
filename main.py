@@ -17,6 +17,8 @@ LINE = (
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 180 or "\n" in LINE:
+        raise ValueError("roast line must be one line of 1-180 characters")
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LINE, encoding="utf-8")
